@@ -39,6 +39,11 @@ router.beforeEach(async (to) => {
     }
   }
 
+  const permission = to.meta.permission
+  if (typeof permission === 'string' && !authStore.hasPermission(permission)) {
+    return { name: 'dashboard' }
+  }
+
   return true
 })
 

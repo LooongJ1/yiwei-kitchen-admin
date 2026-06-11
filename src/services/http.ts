@@ -30,7 +30,7 @@ http.interceptors.response.use(
       return Promise.reject(error)
     }
 
-    ElMessage.error(message)
+    ElMessage.error(status === 403 ? '无权限操作' : message)
     return Promise.reject(error)
   }
 )

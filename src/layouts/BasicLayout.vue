@@ -11,17 +11,27 @@ import {
 } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
 import { computed } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
+import { ADMIN_PERMISSIONS } from '../constants/permissions'
 import { useAuthStore } from '../stores/auth'
 
+const route = useRoute()
 const router = useRouter()
 const authStore = useAuthStore()
 
 const admin = computed(() => authStore.admin)
+const activeMenu = computed(() => String(route.name || 'dashboard'))
+const pageTitle = computed(() => String(route.meta.title || '工作台'))
+
+const enabledMenus = computed(() =>
+  [
+    { label: 'Dashboard', name: 'dashboard', icon: DataAnalysis, permission: ADMIN_PERMISSIONS.dashboardView },
+    { label: '用户管理', name: 'users', icon: User, permission: ADMIN_PERMISSIONS.userView },
+    { label: '菜谱管理', name: 'recipes', icon: Notebook, permission: ADMIN_PERMISSIONS.recipeView }
+  ].filter((item) => authStore.hasPermission(item.permission))
+)
 
 const pendingMenus = [
-  { label: '用户管理', icon: User },
-  { label: '菜谱管理', icon: Notebook },
   { label: '家庭管理', icon: FolderOpened },
   { label: '食材库存', icon: Goods },
   { label: '购物清单', icon: List },
@@ -47,10 +57,15 @@ async function handleLogout() {
         <span>一味厨房管理端</span>
       </div>
 
-      <el-menu class="admin-shell__menu" default-active="dashboard">
-        <el-menu-item index="dashboard" @click="router.push({ name: 'dashboard' })">
-          <el-icon><DataAnalysis /></el-icon>
-          <span>Dashboard</span>
+      <el-menu class="admin-shell__menu" :default-active="activeMenu">
+        <el-menu-item
+          v-for="item in enabledMenus"
+          :key="item.name"
+          :index="item.name"
+          @click="router.push({ name: item.name })"
+        >
+          <el-icon><component :is="item.icon" /></el-icon>
+          <span>{{ item.label }}</span>
         </el-menu-item>
 
         <el-menu-item
@@ -69,8 +84,8 @@ async function handleLogout() {
     <el-container>
       <el-header class="admin-shell__header" height="64px">
         <div>
-          <div class="admin-shell__page-title">工作台</div>
-          <div class="admin-shell__page-subtitle">平台核心数据概览</div>
+          <div class="admin-shell__page-title">{{ pageTitle }}</div>
+          <div class="admin-shell__page-subtitle">真实数据来自 /api/admin</div>
         </div>
 
         <div class="admin-shell__account">

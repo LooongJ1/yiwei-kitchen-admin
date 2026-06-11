@@ -214,6 +214,147 @@ select {
   line-height: 1;
 }
 
+.management-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.page-header p {
+  margin: 6px 0 0;
+  color: variables.$muted-text;
+}
+
+.page-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-panel,
+.table-panel {
+  border-radius: 10px;
+}
+
+.filter-panel .el-date-editor.el-input__wrapper,
+.filter-panel .el-date-editor--daterange {
+  width: 100%;
+}
+
+.filter-panel__actions {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding-bottom: 18px;
+}
+
+.table-pagination {
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.empty-state {
+  display: flex;
+  min-height: 120px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: variables.$muted-text;
+}
+
+.empty-state strong {
+  color: variables.$text-color;
+  font-size: 15px;
+}
+
+.detail-list {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 12px 14px;
+  margin: 0;
+}
+
+.detail-list dt {
+  color: variables.$muted-text;
+}
+
+.detail-list dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.detail-section-title {
+  margin: 24px 0 12px;
+  font-size: 16px;
+}
+
+.detail-tag {
+  margin: 0 8px 8px 0;
+}
+
+.detail-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detail-row,
+.detail-step {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid variables.$border-color;
+  border-radius: 8px;
+  background: oklch(98% 0.004 260);
+}
+
+.detail-step {
+  justify-content: flex-start;
+}
+
+.detail-step strong {
+  flex: 0 0 28px;
+}
+
+.drawer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.recipe-cover {
+  display: inline-grid;
+  width: 52px;
+  height: 40px;
+  place-items: center;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.recipe-cover--empty {
+  border: 1px solid variables.$border-color;
+  background: oklch(96% 0.006 260);
+  color: variables.$muted-text;
+  font-size: 12px;
+}
+
 @media (max-width: 760px) {
   .admin-shell {
     display: block;
@@ -246,5 +387,14 @@ select {
 
   .admin-shell__main {
     padding: 16px;
+  }
+
+  .filter-panel__actions {
+    align-items: flex-start;
+    padding-bottom: 0;
+  }
+
+  .page-header {
+    flex-direction: column;
   }
 }

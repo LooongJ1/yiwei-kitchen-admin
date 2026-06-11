@@ -1,0 +1,25 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+
+const props = defineProps<{
+  value?: string | null
+  kind?: 'user' | 'recipe'
+}>()
+
+const config = computed(() => {
+  const map: Record<string, { label: string; type: 'success' | 'warning' | 'info' | 'danger' | 'primary' }> = {
+    active: { label: '正常', type: 'success' },
+    disabled: { label: '已禁用', type: 'danger' },
+    draft: { label: '草稿', type: 'info' },
+    published: { label: '已发布', type: 'success' },
+    hidden: { label: '已隐藏', type: 'warning' },
+    offline: { label: '已下架', type: 'warning' },
+    deleted: { label: '已删除', type: 'danger' }
+  }
+  return map[props.value || ''] || { label: props.value || '-', type: 'info' }
+})
+</script>
+
+<template>
+  <el-tag :type="config.type" effect="light">{{ config.label }}</el-tag>
+</template>
