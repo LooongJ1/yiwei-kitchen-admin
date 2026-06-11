@@ -1,0 +1,44 @@
+# 一味厨房管理端
+
+项目名称：一味厨房管理端
+
+项目定位：平台管理员使用的 Web 管理后台。
+
+当前阶段：项目初始化。本阶段未实现业务页面。
+
+## 技术栈
+
+- Vue 3
+- Vite
+- TypeScript
+- Element Plus
+- Pinia
+- Vue Router
+- Axios
+- ECharts
+- SCSS
+
+## 接口来源
+
+管理端通过 `yiwei-kitchen-backend` 提供的 `/api/admin` API 访问服务端。
+
+本项目不连接数据库，不使用 Prisma，不使用 Supabase，不直接访问 PostgreSQL。
+
+## 启动命令
+
+```powershell
+npm install
+npm run dev
+npm run build
+```
+
+## 环境变量
+
+参考 `.env.example`：
+
+```env
+VITE_API_BASE_URL=http://localhost:3000/api
+VITE_APP_TITLE=一味厨房管理端
+```
+
+不要提交 `.env` 或任何真实 token、secret、密码、私有后端地址配置。
