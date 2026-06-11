@@ -1,2 +1,9 @@
-$page-background: #f5f7fa;
-$text-color: #1f2937;
+$page-background: oklch(97% 0.008 92);
+$panel-background: oklch(100% 0 0);
+$sidebar-background: oklch(24% 0.035 75);
+$sidebar-foreground: oklch(94% 0.014 85);
+$text-color: oklch(25% 0.018 260);
+$muted-text: oklch(48% 0.018 260);
+$border-color: oklch(90% 0.01 260);
+$brand-color: oklch(54% 0.12 48);
+$brand-strong: oklch(44% 0.13 42);

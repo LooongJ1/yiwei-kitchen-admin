@@ -1,5 +1,18 @@
 @use './variables';
 
+:root {
+  color: variables.$text-color;
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  --el-color-primary: #{variables.$brand-color};
+  --el-color-primary-dark-2: #{variables.$brand-strong};
+}
+
 * {
   box-sizing: border-box;
 }
@@ -9,20 +22,229 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background: variables.$page-background;
-  color: variables.$text-color;
-  font-family:
-    Inter,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
 }
 
 #app {
   min-height: 100vh;
 }
 
-.placeholder-view {
+.auth-layout {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
   padding: 24px;
+  background:
+    linear-gradient(135deg, oklch(98% 0.012 88), oklch(95% 0.018 110)),
+    variables.$page-background;
+}
+
+.auth-layout__panel {
+  width: min(100%, 420px);
+}
+
+.login-view {
+  padding: 32px;
+  border: 1px solid variables.$border-color;
+  border-radius: 14px;
+  background: variables.$panel-background;
+}
+
+.login-view__header {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.login-view__mark,
+.admin-shell__brand-mark {
+  display: inline-grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 10px;
+  background: variables.$brand-color;
+  color: white;
+  font-weight: 700;
+}
+
+.login-view h1 {
+  margin: 14px 0 6px;
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.login-view p {
+  margin: 0;
+  color: variables.$muted-text;
+}
+
+.login-view__submit {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.admin-shell {
+  min-height: 100vh;
+}
+
+.admin-shell__aside {
+  display: flex;
+  flex-direction: column;
+  background: variables.$sidebar-background;
+  color: variables.$sidebar-foreground;
+}
+
+.admin-shell__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 64px;
+  padding: 0 18px;
+  font-weight: 700;
+}
+
+.admin-shell__menu {
+  flex: 1;
+  border-right: 0;
+  background: transparent;
+}
+
+.admin-shell__menu .el-menu-item {
+  color: variables.$sidebar-foreground;
+}
+
+.admin-shell__menu .el-menu-item:hover,
+.admin-shell__menu .el-menu-item.is-active {
+  background: oklch(34% 0.042 75);
+  color: white;
+}
+
+.admin-shell__pending {
+  margin-left: auto;
+  color: oklch(78% 0.025 85);
+  font-size: 12px;
+}
+
+.admin-shell__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid variables.$border-color;
+  background: variables.$panel-background;
+}
+
+.admin-shell__page-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.admin-shell__page-subtitle,
+.admin-shell__account-text span {
+  color: variables.$muted-text;
+  font-size: 13px;
+}
+
+.admin-shell__account {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.admin-shell__account-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.4;
+}
+
+.admin-shell__main {
+  padding: 24px;
+}
+
+.dashboard-view__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.dashboard-view h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.dashboard-view p {
+  margin: 6px 0 0;
+  color: variables.$muted-text;
+}
+
+.dashboard-view__alert {
+  margin-bottom: 16px;
+}
+
+.summary-card {
+  margin-bottom: 16px;
+  border-radius: 10px;
+}
+
+.summary-card .el-card__body {
+  display: flex;
+  min-height: 104px;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.summary-card span {
+  color: variables.$muted-text;
+  font-size: 14px;
+}
+
+.summary-card strong {
+  margin-top: 18px;
+  color: variables.$text-color;
+  font-size: 30px;
+  line-height: 1;
+}
+
+@media (max-width: 760px) {
+  .admin-shell {
+    display: block;
+  }
+
+  .admin-shell__aside {
+    width: 100% !important;
+  }
+
+  .admin-shell__menu {
+    display: flex;
+    overflow-x: auto;
+  }
+
+  .admin-shell__menu .el-menu-item {
+    flex: 0 0 auto;
+  }
+
+  .admin-shell__header {
+    height: auto;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .admin-shell__account {
+    align-items: flex-end;
+    flex-direction: column;
+  }
+
+  .admin-shell__main {
+    padding: 16px;
+  }
 }
