@@ -8,5 +8,10 @@ export const ADMIN_PERMISSIONS = {
   recipeFeature: 'recipe:feature',
   recipeOffline: 'recipe:offline',
   recipeRestore: 'recipe:restore',
-  recipeDelete: 'recipe:delete'
+  recipeDelete: 'recipe:delete',
+  familyView: 'family:view',
+  ingredientView: 'ingredient:view',
+  shoppingView: 'shopping:view',
+  fileView: 'file:view',
+  fileMark: 'file:mark'
 } as const

@@ -3,7 +3,7 @@ import { computed } from 'vue'
 
 const props = defineProps<{
   value?: string | null
-  kind?: 'user' | 'recipe'
+  kind?: 'user' | 'recipe' | 'family' | 'ingredient' | 'shopping' | 'file'
 }>()
 
 const config = computed(() => {
@@ -14,7 +14,11 @@ const config = computed(() => {
     published: { label: '已发布', type: 'success' },
     hidden: { label: '已隐藏', type: 'warning' },
     offline: { label: '已下架', type: 'warning' },
-    deleted: { label: '已删除', type: 'danger' }
+    deleted: { label: '已删除', type: 'danger' },
+    normal: { label: '正常', type: 'success' },
+    expiring: { label: '临期', type: 'warning' },
+    expired: { label: '已过期', type: 'danger' },
+    abnormal: { label: '异常', type: 'danger' }
   }
   return map[props.value || ''] || { label: props.value || '-', type: 'info' }
 })

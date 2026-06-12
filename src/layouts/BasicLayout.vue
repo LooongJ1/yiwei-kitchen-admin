@@ -27,17 +27,15 @@ const enabledMenus = computed(() =>
   [
     { label: 'Dashboard', name: 'dashboard', icon: DataAnalysis, permission: ADMIN_PERMISSIONS.dashboardView },
     { label: '用户管理', name: 'users', icon: User, permission: ADMIN_PERMISSIONS.userView },
-    { label: '菜谱管理', name: 'recipes', icon: Notebook, permission: ADMIN_PERMISSIONS.recipeView }
+    { label: '菜谱管理', name: 'recipes', icon: Notebook, permission: ADMIN_PERMISSIONS.recipeView },
+    { label: '家庭管理', name: 'families', icon: FolderOpened, permission: ADMIN_PERMISSIONS.familyView },
+    { label: '食材库存', name: 'ingredients', icon: Goods, permission: ADMIN_PERMISSIONS.ingredientView },
+    { label: '购物清单', name: 'shopping-lists', icon: List, permission: ADMIN_PERMISSIONS.shoppingView },
+    { label: '文件管理', name: 'files', icon: Files, permission: ADMIN_PERMISSIONS.fileView }
   ].filter((item) => authStore.hasPermission(item.permission))
 )
 
-const pendingMenus = [
-  { label: '家庭管理', icon: FolderOpened },
-  { label: '食材库存', icon: Goods },
-  { label: '购物清单', icon: List },
-  { label: '文件管理', icon: Files },
-  { label: '操作日志', icon: Document }
-]
+const pendingMenus = [{ label: '操作日志', icon: Document }]
 
 function showPending() {
   ElMessage.info('该模块将在后续阶段开发')
@@ -68,12 +66,7 @@ async function handleLogout() {
           <span>{{ item.label }}</span>
         </el-menu-item>
 
-        <el-menu-item
-          v-for="item in pendingMenus"
-          :key="item.label"
-          :index="item.label"
-          @click="showPending"
-        >
+        <el-menu-item v-for="item in pendingMenus" :key="item.label" :index="item.label" @click="showPending">
           <el-icon><component :is="item.icon" /></el-icon>
           <span>{{ item.label }}</span>
           <span class="admin-shell__pending">后续</span>

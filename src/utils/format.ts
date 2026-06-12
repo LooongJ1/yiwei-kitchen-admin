@@ -26,3 +26,19 @@ export function compactQuery<T extends object>(query: T) {
     Object.entries(query).filter(([, value]) => value !== undefined && value !== null && value !== '')
   )
 }
+
+export function formatFileSize(value?: number | null): string {
+  if (value === undefined || value === null || Number.isNaN(value)) {
+    return '-'
+  }
+
+  if (value < 1024) {
+    return `${value} B`
+  }
+
+  if (value < 1024 * 1024) {
+    return `${(value / 1024).toFixed(1)} KB`
+  }
+
+  return `${(value / 1024 / 1024).toFixed(1)} MB`
+}
