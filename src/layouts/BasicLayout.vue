@@ -3,9 +3,7 @@ import {
   DataAnalysis,
   Document,
   Files,
-  FolderOpened,
   Goods,
-  List,
   Notebook,
   User
 } from '@element-plus/icons-vue'
@@ -28,9 +26,12 @@ const enabledMenus = computed(() =>
     { label: 'Dashboard', name: 'dashboard', icon: DataAnalysis, permission: ADMIN_PERMISSIONS.dashboardView },
     { label: '用户管理', name: 'users', icon: User, permission: ADMIN_PERMISSIONS.userView },
     { label: '菜谱管理', name: 'recipes', icon: Notebook, permission: ADMIN_PERMISSIONS.recipeView },
-    { label: '家庭管理', name: 'families', icon: FolderOpened, permission: ADMIN_PERMISSIONS.familyView },
-    { label: '食材库存', name: 'ingredients', icon: Goods, permission: ADMIN_PERMISSIONS.ingredientView },
-    { label: '购物清单', name: 'shopping-lists', icon: List, permission: ADMIN_PERMISSIONS.shoppingView },
+    {
+      label: '食材基础库',
+      name: 'ingredient-catalogs',
+      icon: Goods,
+      permission: ADMIN_PERMISSIONS.ingredientCatalogView
+    },
     { label: '文件管理', name: 'files', icon: Files, permission: ADMIN_PERMISSIONS.fileView }
   ].filter((item) => authStore.hasPermission(item.permission))
 )

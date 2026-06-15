@@ -339,6 +339,18 @@ select {
   margin-top: 24px;
 }
 
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.form-tip {
+  margin: 6px 0 0;
+  color: variables.$muted-text;
+  font-size: 12px;
+}
+
 .recipe-cover {
   display: inline-grid;
   width: 52px;

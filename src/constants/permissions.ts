@@ -11,6 +11,11 @@ export const ADMIN_PERMISSIONS = {
   recipeDelete: 'recipe:delete',
   familyView: 'family:view',
   ingredientView: 'ingredient:view',
+  ingredientCatalogView: 'ingredient-catalog:view',
+  ingredientCatalogCreate: 'ingredient-catalog:create',
+  ingredientCatalogUpdate: 'ingredient-catalog:update',
+  ingredientCatalogEnable: 'ingredient-catalog:enable',
+  ingredientCatalogDisable: 'ingredient-catalog:disable',
   shoppingView: 'shopping:view',
   fileView: 'file:view',
   fileMark: 'file:mark'

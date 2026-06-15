@@ -4,6 +4,7 @@ import BasicLayout from '../layouts/BasicLayout.vue'
 import DashboardView from '../views/dashboard/DashboardView.vue'
 import FamilyListView from '../views/families/FamilyListView.vue'
 import FileListView from '../views/files/FileListView.vue'
+import IngredientCatalogListView from '../views/ingredient-catalogs/IngredientCatalogListView.vue'
 import IngredientListView from '../views/ingredients/IngredientListView.vue'
 import LoginView from '../views/login/LoginView.vue'
 import RecipeListView from '../views/recipes/RecipeListView.vue'
@@ -52,6 +53,16 @@ export const routes: RouteRecordRaw[] = [
         name: 'families',
         component: FamilyListView,
         meta: { requiresAuth: true, title: '家庭管理', permission: 'family:view' }
+      },
+      {
+        path: 'ingredient-catalogs',
+        name: 'ingredient-catalogs',
+        component: IngredientCatalogListView,
+        meta: {
+          requiresAuth: true,
+          title: '食材基础库',
+          permission: 'ingredient-catalog:view'
+        }
       },
       {
         path: 'ingredients',
